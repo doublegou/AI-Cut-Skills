@@ -61,4 +61,4 @@ Mac 原生着色器需要可用的 Metal 设备与 Apple 命令行开发工具�
 - 配置好环境后，用该环境中的 Python 3.11 运行 `python -B -X utf8 -m unittest discover -s tests -v`。确保能在 PATH 中找到配套的 ffmpeg 和 ffprobe。
 - 运行 `python -B tests/package_skill.py`，在 `dist/` 生成一个 ZIP 与对应的 SHA-256 文件。打包只收录审核过的文本源文件。版本取自 [SKILL.md](ai-cut/SKILL.md)。
 - 运行 `python -B tests/accept_release.py dist/ai-cut-1.0.0.zip` 可在独立临时目录验证对应版本，会联网安装 tiny 和 Blender，完成检查后清理临时环境。Windows 验收脚本使用 PowerShell 7。
-- [双系统验证配置](.github/validate.yml) 暂未启用。使用有工作流写入权限的账号将文件移至 `.github/workflows/validate.yml` 并推送即可启用。工作流只构建一次，在 macOS arm64 和 Windows x64 上检查同一份压缩包。两边通过后生成 `ai-cut-mac-windows` 产物。仅在手动选择匹配的版本标签并勾选 `draft` 时创建 GitHub Release 草稿。发布仍由维护者决定。
+- [双系统工作流](.github/workflows/validate.yml) 只构建一次，在 macOS arm64 和 Windows x64 上检查同一份压缩包。两边通过后生成 `ai-cut-mac-windows` 产物。仅在手动选择匹配的版本标签并勾选 `draft` 时创建 GitHub Release 草稿。发布仍由维护者决定。

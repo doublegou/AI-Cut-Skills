@@ -1,0 +1,9 @@
+# AI Cut · Python 3.11 on macOS arm64 and Windows x64
+numpy==2.4.6
+scipy==1.17.1
+pillow==13.0.0
+skia-python==144.1
+soundfile==0.14.0
+PyYAML==6.0.4
+openai-whisper==20250625
+torch==2.15.0

@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Cut"
+  short_description: "科技口播智能剪辑，设计镜头、处理录屏、制作原创画面并审片返修"
+  default_prompt: "用 $ai-cut 把这期口播和补录素材剪成一条完整的视频，按内容设计视觉，审片修改后交付。"

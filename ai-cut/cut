@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""AI Cut entry point for both POSIX and Windows. Use python cut if the file has no execute bit."""
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+root = Path(__file__).resolve().parent
+sys.path.insert(0, str(root / "scripts"))
+import runtime
+
+cmds = {key: key for key in ("setup", "doctor", "probe", "study", "voice", "align", "sync", "rough",
+                             "check", "board", "render", "qc", "sheet", "metal", "motion", "blender", "compare")}
+cmds["check"] = "timeline"
+if len(sys.argv) < 2 or sys.argv[1] in ("help", "--help", "-h"):
+    print("AI Cut · " + " / ".join(cmds) + "\ncut setup --plan 查看配置。cut <命令> --help 可查看具体用法")
+    sys.exit(0)
+cmd = sys.argv[1]
+if cmd not in cmds:
+    sys.exit("未知命令，请运行 cut --help")
+runtime.activate()
+py = os.environ.get("AICUT_PYTHON") or (str(runtime.PYTHON) if runtime.PYTHON.exists() else sys.executable)
+if cmd == "setup":
+    py = sys.executable  # setup can repair a missing or incomplete managed environment
+elif cmd not in ("doctor", "probe") and not runtime.PYTHON.exists() and not os.environ.get("AICUT_PYTHON"):
+    import importlib.util
+    if not importlib.util.find_spec("numpy") or sys.version_info < (3, 11):
+        sys.exit("AI Cut · 首次剪辑请先运行 cut setup --plan，选择模型后运行 cut setup")
+args = [py, "-X", "utf8", "-B", str(root / "scripts" / (cmds[cmd] + ".py")), *sys.argv[2:]]
+try:
+    if runtime.WIN:
+        sys.exit(subprocess.call(args))
+    os.execvpe(py, args, os.environ)
+except OSError as e:
+    sys.exit(f"AI Cut · {e}，请用 Python 运行 cut setup 检查环境。")

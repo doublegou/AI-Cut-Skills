@@ -1,0 +1,16 @@
+{
+  "darwin": {
+    "uv": ["https://files.pythonhosted.org/packages/11/e6/4aa347863e6dfd61e834e529ea8b0d16e357cc798ced8af406cc13cb1f35/uv-0.13.15-py3-none-macosx_11_0_arm64.whl", "ad07db18d9b73584fdd080232756121175c8444f09a1c2198c5652f5ff28a796"],
+    "node": ["https://nodejs.org/dist/v22.24.0/node-v22.24.0-darwin-arm64.tar.gz", "3c50870c74752340f1413be9b5005f1b1d71dbbe8e1a890a9425568614a75b5b"],
+    "ffmpeg": ["https://github.com/shaka-project/static-ffmpeg-binaries/releases/download/n8.1.2-1/ffmpeg-osx-arm64", "e7b9fcd97f95f333512d6e8b8ac24d9dbc08f189f36047695499bd7b57214b22"],
+    "ffprobe": ["https://github.com/shaka-project/static-ffmpeg-binaries/releases/download/n8.1.2-1/ffprobe-osx-arm64", "ded4c698b8ff38d0bc1fd30fcc5e768dc46f58bc15a8dfd61f98615ba49cde5c"],
+    "blender": ["https://download.blender.org/release/Blender4.5/blender-4.5.17-macos-arm64.dmg", "42e93c32d8c7a2eff057139de332fbab029ba21d08163b14269e7c342163e406"]
+  },
+  "win32": {
+    "uv": ["https://files.pythonhosted.org/packages/c6/3b/0c1e2fe29bb0d87f6ba80b278c70f1d6b773646b548c56e8c99c5e48ac4c/uv-0.13.15-py3-none-win_amd64.whl", "6183584b554ee33119f58fde4fb7b30bbabc31515a8b4f6bcc7933dc9810c97b"],
+    "node": ["https://nodejs.org/dist/v22.24.0/node-v22.24.0-win-x64.zip", "4263b6f719b291ceec663d4416100e745429f3981e76eb97d362409e635e3366"],
+    "ffmpeg": ["https://github.com/shaka-project/static-ffmpeg-binaries/releases/download/n8.1.2-1/ffmpeg-win-x64.exe", "4044b3924c977ad31229d504c5d5b8685f9553124fbaff6e9c99048b42830341"],
+    "ffprobe": ["https://github.com/shaka-project/static-ffmpeg-binaries/releases/download/n8.1.2-1/ffprobe-win-x64.exe", "fc37ca23d31ee08bb8f7e108edf3822f6ef3efc1a8d306bbe0b779190230710b"],
+    "blender": ["https://download.blender.org/release/Blender4.5/blender-4.5.17-windows-x64.zip", "282b9bfc14065d6341c0d70d83992f80bde09d99e0099bff260c94bbec93803d"]
+  }
+}
